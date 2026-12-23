@@ -101,7 +101,14 @@ program
     });
 
     log(chalk.green(`已使用模板 ${name} 创建项目：${dest}`));
-    log(dir ? `下一步：cd ${dir} && pnpm install` : '下一步：pnpm install');
+    const nextStep = existsSync(path.join(src, 'Cargo.toml'))
+      ? 'cargo run'
+      : existsSync(path.join(src, 'package.json'))
+        ? 'pnpm install'
+        : null;
+    if (nextStep) {
+      log(dir ? `下一步：cd ${dir} && ${nextStep}` : `下一步：${nextStep}`);
+    }
   });
 
 // 没有子命令时打印帮助
