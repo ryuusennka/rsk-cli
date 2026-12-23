@@ -35,9 +35,10 @@ rsk template
 
 当前可用模板：
 
-| 模板名   | 说明                                    |
-| -------- | --------------------------------------- |
-| vite-vue | Vue 3 + Vite + TypeScript 项目骨架      |
+| 模板名     | 说明                                |
+| ---------- | ----------------------------------- |
+| vite-vue   | Vue 3 + Vite + TypeScript 项目骨架  |
+| cargo-rust | Rust + Cargo 项目骨架               |
 
 示例：
 
@@ -46,6 +47,14 @@ rsk template vite-vue my-app
 cd my-app
 pnpm install
 ```
+
+```
+rsk template cargo-rust my-app
+cd my-app
+cargo run
+```
+
+创建完成后会根据模板类型给出下一步提示：含 `package.json` 的模板提示 `pnpm install`，含 `Cargo.toml` 的模板提示 `cargo run`。
 
 ### 其他命令
 
@@ -62,4 +71,4 @@ rsk --help
 
 ## 添加新模板
 
-在 `template/` 下新建一个以模板名命名的目录（如 `template/electron`、`template/cargo`），即可通过 `rsk template <模板名> [目标目录]` 使用，列表也会自动包含。
+在 `template/` 下新建一个以模板名命名的目录（如 `template/electron`、`template/cargo-rust`），即可通过 `rsk template <模板名> [目标目录]` 使用，列表也会自动包含。
